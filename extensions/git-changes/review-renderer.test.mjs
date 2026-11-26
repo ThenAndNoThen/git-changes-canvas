@@ -99,7 +99,8 @@ try {
     assert.equal(await selectionButton.evaluate((button) => getComputedStyle(button).opacity), "1");
     assert.equal(await lineNumber("base", 3).locator(".line-comment").evaluate((button) => getComputedStyle(button).opacity), "0");
     await selectionButton.click();
-    await frame.locator("#review-body").fill("Please review this range <img src=x>");
+    const comment = "Please **review** this range <img src=x>\n\n![diagram](https://example.invalid/diagram.png)";
+    await frame.locator("#review-body").fill(comment);
     await frame.locator("#review-submit").click();
     await frame.locator(".review-thread").waitFor();
     const first = store.list()[0];
@@ -114,6 +115,8 @@ try {
     assert.equal(first.anchor.startColumn, 4);
     assert.equal(first.anchor.endLine, 3);
     assert.equal(sent.length, 1);
+    assert.equal(first.messages[0].body, comment);
+    assert.equal(await firstCard.locator(".review-markdown strong").textContent(), "review");
     assert.equal(await frame.locator("#review-panel img, #review-panel script").count(), 0);
     assert.doesNotMatch(await frame.locator("#review-panel").innerText(), /\p{Script=Han}/u);
     await store.markProcessing(first.id);
@@ -124,8 +127,8 @@ try {
     await frame.locator(".full-split").waitFor();
     await frame.locator("#review-toggle").click();
     await firstCard.locator(".review-status.processing").waitFor();
-    await store.agentReply(first.id, first.messages[0].id, "Handled the request; please decide whether to resolve.");
-    await frame.getByText("Handled the request; please decide whether to resolve.", { exact: true }).waitFor();
+    await store.agentReply(first.id, first.messages[0].id, "Handled the request:\n\n```\n<fixed>\n```");
+    assert.equal(await firstCard.locator(".agent pre code").textContent(), "<fixed>\n");
     await firstCard.locator(".review-status.replied").waitFor();
     assert.equal(store.read(first.id).resolved, false);
     await frame.locator(".review-reply").fill("Why did you choose that?");

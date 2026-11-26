@@ -86,7 +86,7 @@ export async function createPanel(input, storageFile = storage, context = {}) {
     let comparison = null;
     let generation = 0;
     const assets = new Map(await Promise.all(
-        [["", "index.html", "text/html"], ["app.js", "app.js", "text/javascript"], ["review-ui.mjs", "review-ui.mjs", "text/javascript"], ["diff-model.mjs", "diff-model.mjs", "text/javascript"], ["syntax.mjs", "syntax.mjs", "text/javascript"], ["vendor/highlight.mjs", join("vendor", "highlight.mjs"), "text/javascript"], ["style.css", "style.css", "text/css"]]
+        [["", "index.html", "text/html"], ["app.js", "app.js", "text/javascript"], ["review-ui.mjs", "review-ui.mjs", "text/javascript"], ["diff-model.mjs", "diff-model.mjs", "text/javascript"], ["syntax.mjs", "syntax.mjs", "text/javascript"], ["vendor/highlight.mjs", join("vendor", "highlight.mjs"), "text/javascript"], ["vendor/markdown-it.mjs", join("vendor", "markdown-it.mjs"), "text/javascript"], ["style.css", "style.css", "text/css"]]
             .map(async ([route, name, mime]) => [route, { body: await readFile(join(directory, name)), mime }]),
     ));
     const token = randomBytes(24).toString("hex");

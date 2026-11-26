@@ -194,8 +194,15 @@ footer span:last-child { white-space: nowrap; }
 .review-quote { margin: 7px 0; color: var(--muted); }
 .review-quote pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow: auto; font: 11px/1.5 var(--font-mono, Consolas, monospace); background: var(--surface); padding: 8px; }
 .review-message { border-top: 1px solid var(--border); padding-top: 7px; margin: 7px 0; font-size: 12px; }
-.review-message p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 5px 0; }
-.review-message.agent strong { color: var(--blue); }
+.review-message > p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 5px 0; }
+.review-message.agent > strong, .review-markdown a { color: var(--blue); }
+.review-markdown { overflow-wrap: anywhere; overflow-x: auto; }
+.review-markdown > * { margin-block: 5px; }
+.review-markdown blockquote { margin-inline: 0; padding-left: 8px; border-left: 3px solid var(--border); color: var(--muted); }
+.review-markdown code { font-family: var(--font-mono, Consolas, monospace); background: var(--surface); }
+.review-markdown pre { padding: 8px; background: var(--surface); overflow-x: auto; }
+.review-markdown table { border-collapse: collapse; }
+.review-markdown :is(th, td) { border: 1px solid var(--border); padding: 3px 6px; }
 .review-warning, .review-help { font-size: 11px; }
 .review-help { color: var(--muted); }
 .diff-table .number[data-source-side] { cursor: pointer; }

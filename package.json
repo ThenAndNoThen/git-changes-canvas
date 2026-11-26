@@ -6,11 +6,13 @@
   "scripts": {
     "test": "node --test extensions/git-changes/git.test.mjs extensions/git-changes/reviews.test.mjs",
     "test:browser": "node extensions/git-changes/renderer.test.mjs && node extensions/git-changes/review-renderer.test.mjs",
-    "build:highlight": "esbuild node_modules/highlight.js/lib/common.js --bundle --format=esm --platform=browser --minify --outfile=extensions/git-changes/vendor/highlight.mjs"
+    "build:highlight": "esbuild node_modules/highlight.js/lib/common.js --bundle --format=esm --platform=browser --minify --outfile=extensions/git-changes/vendor/highlight.mjs",
+    "build:markdown": "node -e \"const { copyFileSync } = require('node:fs'); copyFileSync('node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs', 'extensions/git-changes/vendor/markdown-it.mjs'); copyFileSync('node_modules/markdown-it/LICENSE', 'extensions/git-changes/vendor/markdown-it.LICENSE')\""
   },
   "devDependencies": {
     "esbuild": "0.25.12",
     "highlight.js": "11.11.1",
+    "markdown-it": "15.0.3",
     "playwright": "1.56.1"
   }
 }

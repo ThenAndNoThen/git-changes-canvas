@@ -1,3 +1,11 @@
+import MarkdownIt from "./vendor/markdown-it.mjs";
+
+const markdown = new MarkdownIt({ html: false, breaks: true });
+markdown.validateLink = (url) => /^https?:\/\//i.test(url);
+// Show image descriptions without fetching remote resources from a review.
+markdown.renderer.rules.image = (tokens, index, options, env, renderer) =>
+    markdown.utils.escapeHtml(renderer.renderInlineAsText(tokens[index].children, options, env));
+
 export function createReviewUI({ request, getState, openAnchor, showError }) {
     const $ = (id) => document.getElementById(id);
     let enabled = false;
@@ -148,7 +156,13 @@ export function createReviewUI({ request, getState, openAnchor, showError }) {
             card.append(quote);
             for (const message of thread.messages) {
                 const item = element("div", `review-message ${message.author}`);
-                item.append(element("strong", "", message.author === "agent" ? "Agent" : "You"), element("p", "", message.body));
+                const body = element("div", "review-markdown");
+                body.innerHTML = markdown.render(message.body);
+                for (const link of body.querySelectorAll("a")) {
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                }
+                item.append(element("strong", "", message.author === "agent" ? "Agent" : "You"), body);
                 if (message.delivery?.state === "uncertain") item.append(element("p", "review-warning", `Delivery uncertain · Check the conversation before sending again. ${message.delivery.error}`));
                 card.append(item);
             }

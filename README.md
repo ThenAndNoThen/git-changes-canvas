@@ -71,10 +71,11 @@ npm run test:browser
 
 Run these commands from the repository root. Browser tests use an installed Microsoft Edge in headless mode and exercise the canvas inside a `sandbox="allow-scripts"` iframe. Tests create and clean up disposable fixtures: Git and browser tests use the current working directory, while review unit tests use the OS temporary directory. Review tests mock the conversation send function and never send test messages to a real session.
 
-To rebuild the syntax-highlighting bundle:
+To rebuild the local syntax-highlighting and comment Markdown assets:
 
 ```powershell
 npm run build:highlight
+npm run build:markdown
 ```
 
 Preserve `extensions\git-changes\vendor\highlight.LICENSE` after rebuilding. See the [extension documentation](extensions/git-changes/README.md) for comparison semantics, limitations, and security details.
